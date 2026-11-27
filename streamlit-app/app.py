@@ -3,17 +3,17 @@ import pickle
 import pandas as pd
 import streamlit as st
 
-# Настройка страницы
 st.set_page_config(page_title="Прогноз цены авто", layout="centered")
 st.title("Оценка стоимости автомобиля")
 st.write("Введите характеристики автомобиля.")
 
+BASE_DIR = Path(__file__).parent
+model_path = BASE_DIR / "car_price_pipeline.pickle"
+
 @st.cache_resource
 def load_artifacts():
-    with open('car_price_pipeline.pickle', 'rb') as file:
+    with open(model_path, 'rb') as file: 
         return pickle.load(file)
-
-BASE_DIR = Path(__file__).parent
 
 @st.cache_data
 def load_data():
