@@ -8,11 +8,10 @@ st.title("Оценка стоимости автомобиля")
 st.write("Введите характеристики автомобиля.")
 
 BASE_DIR = Path(__file__).parent
-model_path = BASE_DIR / "car_price_pipeline.pickle"
 
 @st.cache_resource
 def load_artifacts():
-    with open(model_path, 'rb') as file: 
+    with open(BASE_DIR / "car_price_pipeline.pickle", "rb") as file:
         return pickle.load(file)
 
 @st.cache_data
