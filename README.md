@@ -1,8 +1,10 @@
 # Обучение модели регрессии для предсказания стоимости автомобилей  
 
 датасет:
-df_train = pd.read_csv('https://raw.githubusercontent.com/Murcha1990/MLDS_ML_2022/main/Hometasks/HT1/cars_train.csv')
-df_test = pd.read_csv('https://raw.githubusercontent.com/Murcha1990/MLDS_ML_2022/main/Hometasks/HT1/cars_test.csv')
+df_train = pd.read_csv('https://raw.githubusercontent.com/Murcha1990/MLDS_ML_2022/main/Hometasks/HT1/cars_train.csv')  
+df_test = pd.read_csv('https://raw.githubusercontent.com/Murcha1990/MLDS_ML_2022/main/Hometasks/HT1/cars_test.csv')  
+
+## Что было сделано:
 ### 1. Обработка данных
 - исследование данных (просмотр случайных строк, базовый EDA в sweetviz, поиск пропусков и дубликатов);
 - удаление дубликатов (при совпадении всех данных, кроме цены, оставлена первая строка по автомобилю);
@@ -12,7 +14,7 @@ df_test = pd.read_csv('https://raw.githubusercontent.com/Murcha1990/MLDS_ML_2022
 - подсчёт основных статистик;
   
 ### 2. Визуализация  
-* построены попарные распределения числовых данных для train и test;
+* построены попарные распределения(pairplot) числовых данных для train и test;
 * heatmap по коэффициентам корреляции Пирсона для числовых признаков в train
 * boxplot для числовых признаков в train  
 
@@ -31,7 +33,7 @@ df_test = pd.read_csv('https://raw.githubusercontent.com/Murcha1990/MLDS_ML_2022
 ### 4. Бизнес-метрика
 Посчитана бизнес-метрика, показывающая процент правильных ответов для разных моделей. Лучший результат (25% правильных прогнозов) показали модели ElasticNet-регрессия и Ridge-регрессия. Это неожиданно, так как в ElasticNet не были добавлены категориальные признаки. В любом случае, 25% - результат, недостаточный для бизнес-целей и модели требуют доработки. 
 
-### 4. Выводы
+### Выводы
 ##### Наибольший прирост качества (по $R^2$ и MSE) дало добавление категориальных признаков.  
 
 ##### Хорошей идеей было очистить от дубликатов тестовую выборку. Это дало прирост метрик. 
