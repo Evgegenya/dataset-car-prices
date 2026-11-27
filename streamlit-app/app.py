@@ -3,6 +3,7 @@ import pickle
 import pandas as pd
 import streamlit as st
 import matplotlib.pyplot as plt
+import seaborn as sn
 
 st.set_page_config(page_title="Прогноз цены авто", layout="centered")
 st.title("Оценка стоимости автомобиля")
@@ -89,15 +90,24 @@ with st.expander("Посмотреть графики разведочного �
         )
 
         if chart_choice.startswith("1."):
-            fig = px.histogram(
-                df_eda,
-                x="selling_price",
-                nbins=50,
-                title="Распределение стоимости автомобилей (selling_price)",
-                labels={"selling_price": "Цена", "count": "Количество авто"},
-                color_discrete_sequence=["#2b5c8f"]
+            fig, ax = plt.subplots(figsize=(8, 4.5))
+            ax.hist(
+                df_eda["selling_price"].dropna(),
+                bins=50,
+                color="#2b5c8f",
+                edgecolor="white",
+                alpha=0.9
             )
-            st.plotly_chart(fig, use_container_width=True)
+            ax.set_title("Распределение стоимости автомобилей (selling_price)")
+            ax.set_xlabel("Цена")
+            ax.set_ylabel("Количество авто")
+            ax.grid(axis="y", linestyle="--", alpha=0.5)
+            
+            ax.spines["top"].set_visible(False)
+            ax.spines["right"].set_visible(False)
+            
+            st.pyplot(fig)
+            plt.close(fig)
 
         elif chart_choice.startswith("2."):
             fig = px.scatter(
