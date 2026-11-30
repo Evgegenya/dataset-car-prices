@@ -10,7 +10,7 @@ import seaborn as sn
 
 st.set_page_config(page_title="Прогноз цены авто", layout="centered")
 st.title("Оценка стоимости автомобиля")
-st.write("Введите характеристики автомобиля:")
+st.write("#### **Введите характеристики автомобиля:**")
 
 BASE_DIR = Path(__file__).parent
 
@@ -22,6 +22,8 @@ def load_artifacts():
 @st.cache_data
 def load_data():
     return pd.read_csv(BASE_DIR / "cars_train.csv")
+
+df_eda = load_data()
 
 artifacts = load_artifacts()
 model = artifacts['model'] # Ridge 
@@ -93,10 +95,10 @@ if submitted:
     }])
 
     X_processed = preprocessor.transform(input_df)
-    prediction = model.predict(X_processed)
-
     prediction = model.predict(X_processed)[0]
-    st.success(f"Прогнозируемая стоимость автомобиля: **{max(0, prediction):,.0f}**")
+
+    min_price = float(df_eda["selling_price"].min())
+    st.success(f"Прогнозируемая стоимость автомобиля: **{max(min_price, prediction):,.0f}**")
 
     # --- График «Драйверы цены» ---
     contributions = (X_processed.ravel() * model.coef_.ravel())
@@ -136,7 +138,7 @@ if submitted:
     ax.xaxis.set_major_formatter(formatter)
 
     ax.set_title("Что больше всего повлияло на цену этого автомобиля", fontsize=11, pad=10)
-    ax.set_xlabel("Влияние на стоимость (относительно среднего авто)")
+    ax.set_xlabel("Вклад признака в прогноз стоимости")
     sn.despine(left=True)
 
     st.pyplot(fig)
@@ -277,7 +279,7 @@ with st.expander("Посмотреть графики разведочного �
                 "300 – 600 тыс.",
                 "600 тыс. – 1 млн",
                 "1 – 2 млн",
-                "От 2 до 6 млн"
+                "Более 2 млн"
             ]
 
             price_bins = pd.cut(df_eda["selling_price"].dropna(), bins=bins, labels=labels)
@@ -407,8 +409,8 @@ with st.expander("Посмотреть графики разведочного �
             plt.xticks(rotation=30)
             plt.tight_layout()
             st.pyplot(fig)
+            plt.close(fig)
 
-            plt.show()
             
     except FileNotFoundError:
         st.warning("Файл 'cars_train.csv' не найден. Положите его в папку с app.py, чтобы увидеть графики EDA.")
